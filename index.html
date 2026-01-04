@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto 2026 - Tânia Aprovada</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0fdf4; /* Verde bem claro (Saúde) */
+        }
+        .hero-pattern {
+            background-color: #047857; /* Emerald 700 */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2310b981' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .task-item {
+            transition: all 0.2s ease;
+        }
+        .task-item:hover {
+            transform: translateX(5px);
+        }
+        .checked-item {
+            text-decoration: line-through;
+            color: #9ca3af;
+            background-color: #f9fafb;
+        }
+        .checked-icon {
+            color: #10b981;
+        }
+        /* Tab Styles */
+        .tab-btn {
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .tab-btn.active {
+            border-bottom-color: #047857;
+            color: #047857;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-heartbeat text-emerald-600 text-2xl"></i>
+                <span class="font-bold text-xl text-emerald-900 tracking-tight">PROJETO 2026</span>
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm font-semibold text-gray-600">
+                <a href="#resumo" class="hover:text-emerald-600 transition">Resumo</a>
+                <a href="#cursos" class="hover:text-emerald-600 transition">Cursos Obrigatórios</a>
+                <a href="#conteudo" class="hover:text-emerald-600 transition">Conteúdo</a>
+                <a href="#provas" class="hover:text-emerald-600 transition">Provas</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-pattern text-white pt-24 pb-16 px-6">
+        <div class="container mx-auto text-center">
+            <span class="bg-emerald-400 text-emerald-900 py-1 px-3 rounded-full text-xs font-bold uppercase tracking-wider mb-4 inline-block">Foco: CPCON & FUNCERN</span>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Tânia Aprovada e Concursada</h1>
+            <p class="text-xl text-emerald-100 mb-8 max-w-2xl mx-auto">Central de estratégia para <strong class="text-white">Agente Comunitário de Saúde (ACS)</strong> e <strong class="text-white">Agente de Endemias (ACE)</strong>.</p>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="document.getElementById('conteudo').scrollIntoView({behavior: 'smooth'})" class="bg-white text-emerald-800 hover:bg-gray-100 font-bold py-3 px-8 rounded-lg shadow-lg transition transform hover:-translate-y-1">
+                    <i class="fas fa-list-check mr-2"></i> Ir para o Conteúdo
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Informações do Cargo (Resumo) -->
+    <section id="resumo" class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-emerald-600 shadow-sm">
+                    <div class="text-gray-500 text-sm font-bold uppercase mb-1">Cargos</div>
+                    <div class="text-2xl font-bold text-gray-800">ACS & ACE</div>
+                    <div class="text-sm text-gray-600 mt-2">Saúde Pública</div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-green-500 shadow-sm relative overflow-hidden">
+                    <div class="absolute right-0 top-0 bg-green-200 text-green-800 text-xs font-bold px-2 py-1 rounded-bl">2026</div>
+                    <div class="text-gray-500 text-sm font-bold uppercase mb-1">Remuneração Final</div>
+                    <div class="text-2xl font-bold text-green-700">R$ 3.636,00</div>
+                    <div class="text-xs text-gray-600 mt-2">Base (2 SM) + 20% Insalubridade</div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-blue-500 shadow-sm">
+                    <div class="text-gray-500 text-sm font-bold uppercase mb-1">Bancas</div>
+                    <div class="text-2xl font-bold text-gray-800">CPCON / FUNCERN</div>
+                    <div class="text-sm text-gray-600 mt-2">PB e RN</div>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-yellow-500 shadow-sm">
+                    <div class="text-gray-500 text-sm font-bold uppercase mb-1">Escolaridade</div>
+                    <div class="text-2xl font-bold text-gray-800">Nível Médio</div>
+                    <div class="text-sm text-gray-600 mt-2">+ Curso Introdutório</div>
+                </div>
+            </div>
+
+            <!-- Cursos Introdutórios -->
+            <div id="cursos" class="mt-8 bg-emerald-50 rounded-xl p-6 border border-emerald-100">
+                <h3 class="text-xl font-bold text-emerald-900 mb-4"><i class="fas fa-graduation-cap mr-2"></i> Cursos Introdutórios (Obrigatórios)</h3>
+                <p class="text-emerald-700 mb-4 text-sm">Para assumir o cargo, é necessário concluir o curso introdutório. A UFRN (AVASUS) oferece gratuitamente e é aceito na maioria dos editais.</p>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <a href="https://avasus.ufrn.br/local/avasplugin/cursos/curso.php?id=29" target="_blank" class="flex items-center p-4 bg-white rounded-lg shadow-sm hover:shadow-md transition border-l-4 border-orange-500 group">
+                        <div class="bg-orange-100 p-3 rounded-full mr-4 group-hover:bg-orange-200 transition">
+                            <i class="fas fa-bug text-orange-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Curso Básico para ACE</h4>
+                            <span class="text-xs text-orange-600 font-bold">Acessar no AVASUS <i class="fas fa-external-link-alt ml-1"></i></span>
+                        </div>
+                    </a>
+                    <a href="https://avasus.ufrn.br/local/avasplugin/cursos/curso.php?id=28" target="_blank" class="flex items-center p-4 bg-white rounded-lg shadow-sm hover:shadow-md transition border-l-4 border-emerald-500 group">
+                        <div class="bg-emerald-100 p-3 rounded-full mr-4 group-hover:bg-emerald-200 transition">
+                            <i class="fas fa-user-nurse text-emerald-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Curso Básico para ACS</h4>
+                            <span class="text-xs text-emerald-600 font-bold">Acessar no AVASUS <i class="fas fa-external-link-alt ml-1"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo Programático Interativo -->
+    <section id="conteudo" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-800">📚 Conteúdo Verticalizado (CPCON & FUNCERN)</h2>
+                <p class="text-gray-500 mt-2">Separado por eixos temáticos. Clique para marcar como estudado.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap justify-center mb-8 border-b border-gray-200">
+                <button onclick="switchTab('comum')" id="tab-comum" class="tab-btn active px-6 py-2 text-gray-600 hover:text-emerald-600 font-medium">Conhecimentos Comuns</button>
+                <button onclick="switchTab('ace')" id="tab-ace" class="tab-btn px-6 py-2 text-gray-600 hover:text-emerald-600 font-medium">Específico ACE (Endemias)</button>
+                <button onclick="switchTab('acs')" id="tab-acs" class="tab-btn px-6 py-2 text-gray-600 hover:text-emerald-600 font-medium">Específico ACS (Saúde)</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="max-w-4xl mx-auto">
+                
+                <!-- CONTEÚDO COMUM (Português + SUS) -->
+                <div id="content-comum" class="grid md:grid-cols-2 gap-6">
+                    <!-- Português -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+                        <div class="bg-blue-700 p-4 flex justify-between items-center">
+                            <h3 class="text-white font-bold"><i class="fas fa-book mr-2"></i> Português (CPCON/FUNCERN)</h3>
+                        </div>
+                        <ul class="divide-y divide-gray-100" id="list-portugues"></ul>
+                    </div>
+                    <!-- SUS -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+                        <div class="bg-purple-700 p-4 flex justify-between items-center">
+                            <h3 class="text-white font-bold"><i class="fas fa-university mr-2"></i> SUS & Saúde Pública</h3>
+                        </div>
+                        <ul class="divide-y divide-gray-100" id="list-sus"></ul>
+                    </div>
+                </div>
+
+                <!-- CONTEÚDO ACE -->
+                <div id="content-ace" class="hidden">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+                        <div class="bg-orange-600 p-4 flex justify-between items-center">
+                            <h3 class="text-white font-bold"><i class="fas fa-bug mr-2"></i> Específicos para Agente de Endemias</h3>
+                            <span class="text-orange-100 text-sm">Peso 3</span>
+                        </div>
+                        <ul class="divide-y divide-gray-100" id="list-ace"></ul>
+                    </div>
+                </div>
+
+                <!-- CONTEÚDO ACS -->
+                <div id="content-acs" class="hidden">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+                        <div class="bg-emerald-600 p-4 flex justify-between items-center">
+                            <h3 class="text-white font-bold"><i class="fas fa-user-nurse mr-2"></i> Específicos para Agente Comunitário</h3>
+                            <span class="text-emerald-100 text-sm">Peso 3</span>
+                        </div>
+                        <ul class="divide-y divide-gray-100" id="list-acs"></ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Banco de Provas Anteriores -->
+    <section id="provas" class="py-12 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8"><i class="fas fa-file-pdf text-red-500 mr-2"></i> Banco de Provas (CPCON & FUNCERN)</h2>
+            <p class="text-center text-gray-600 mb-8">Seleção estratégica de provas do PCI Concursos. <br><span class="text-sm text-red-500 font-bold">* Links corrigidos para busca direta, garantindo o acesso.</span></p>
+            
+            <div class="bg-white rounded-xl shadow overflow-hidden">
+                <table class="min-w-full leading-normal">
+                    <thead>
+                        <tr>
+                            <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Banca</th>
+                            <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Cargo</th>
+                            <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Acesso à Lista de Provas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ACE CPCON -->
+                        <tr>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm"><span class="bg-blue-100 text-blue-800 py-1 px-2 rounded font-bold">CPCON</span></td>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">Agente de Combate às Endemias (ACE)</td>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm"><a href="https://www.pciconcursos.com.br/provas/agente-de-combate-as-endemias-cpcon" target="_blank" class="text-blue-600 font-bold hover:underline"><i class="fas fa-folder-open mr-1"></i> Acessar Provas CPCON</a></td>
+                        </tr>
+                        
+                        <!-- ACS CPCON -->
+                        <tr>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm"><span class="bg-blue-100 text-blue-800 py-1 px-2 rounded font-bold">CPCON</span></td>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">Agente Comunitário de Saúde (ACS)</td>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm"><a href="https://www.pciconcursos.com.br/provas/agente-de-comunitario-de-saude-cpcon" target="_blank" class="text-blue-600 font-bold hover:underline"><i class="fas fa-folder-open mr-1"></i> Acessar Provas CPCON</a></td>
+                        </tr>
+
+                        <!-- ACE FUNCERN -->
+                        <tr>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm"><span class="bg-green-100 text-green-800 py-1 px-2 rounded font-bold">FUNCERN</span></td>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">Agente de Combate às Endemias (ACE)</td>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm"><a href="https://www.pciconcursos.com.br/provas/agente-de-combate-as-endemias-funcern" target="_blank" class="text-green-600 font-bold hover:underline"><i class="fas fa-folder-open mr-1"></i> Acessar Provas FUNCERN</a></td>
+                        </tr>
+                        
+                        <!-- ACS FUNCERN -->
+                         <tr>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm"><span class="bg-green-100 text-green-800 py-1 px-2 rounded font-bold">FUNCERN</span></td>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">Agente Comunitário de Saúde (ACS)</td>
+                            <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm"><a href="https://www.pciconcursos.com.br/provas/agente-de-comunitario-de-saude-funcern" target="_blank" class="text-green-600 font-bold hover:underline"><i class="fas fa-folder-open mr-1"></i> Acessar Provas FUNCERN</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-900 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-xl font-bold mb-2">Projeto 2026</h3>
+            <p class="text-emerald-300 mb-4">"Não pare até se orgulhar. Tânia concursada em 2026!"</p>
+            <div class="text-sm opacity-75">
+                Desenvolvido para concursos na região do Seridó (RN) e Curimataú (PB).
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados do Conteúdo Programático
+        
+        const syllabusPortugues = [
+            "Leitura e Interpretação de Texto (Ideia central, inferências)",
+            "Tipologia Textual (Narrativo, Descritivo, Injuntivo)",
+            "Ortografia Oficial e Acentuação Gráfica",
+            "Morfologia: Classes de Palavras (Ênfase em Conjunções e Verbos)",
+            "Sintaxe: Concordância Verbal e Nominal",
+            "Regência Verbal e Nominal (Uso da Crase)",
+            "Pontuação",
+            "Semântica (Sinônimos, Antônimos, Parônimos)",
+            "Variação Linguística (Formal vs Informal)"
+        ];
+
+        const syllabusSUS = [
+            "Constituição Federal (Arts. 196 a 200) - Saúde como direito",
+            "Lei nº 8.080/1990 (Princípios, Diretrizes, Organização)",
+            "Lei nº 8.142/1990 (Controle Social e Financiamento)",
+            "Lei nº 11.350/2006 (Regulamenta ACS e ACE)",
+            "PNAB - Política Nacional de Atenção Básica",
+            "Estratégia Saúde da Família (ESF)",
+            "Vigilância em Saúde (Conceitos básicos)",
+            "Calendário Nacional de Vacinação"
+        ];
+
+        const syllabusACE = [
+            "Ciclo de vida do Aedes aegypti (Ovo, Larva, Pupa, Adulto)",
+            "Dengue, Zika e Chikungunya (Sintomas e Transmissão)",
+            "Controle de Vetores: Mecânico, Químico e Biológico",
+            "Leishmaniose Visceral e Tegumentar (Calazar)",
+            "Doença de Chagas e o Barbeiro",
+            "Animais Peçonhentos (Escorpiões, Aranhas, Serpentes)",
+            "Leptospirose e controle de Roedores",
+            "Esquistossomose (Ciclo e hospedeiro)",
+            "Raiva (Transmissão e prevenção)",
+            "Visita Domiciliar e abordagem ao morador"
+        ];
+
+        const syllabusACS = [
+            "Atribuições do ACS (Lei 11.350/2006)",
+            "Cadastramento Familiar e Territorialização",
+            "Visita Domiciliar: Objetivos e Periodicidade",
+            "Saúde da Criança (Aleitamento, Crescimento, Vacinas)",
+            "Saúde da Mulher (Pré-natal, Preventivo, Planejamento)",
+            "Saúde do Idoso e doenças crônicas (Hipertensão/Diabetes)",
+            "Saúde Mental (Noções básicas)",
+            "Acompanhamento de famílias em vulnerabilidade (Bolsa Família)",
+            "Sistemas de Informação em Saúde (e-SUS)"
+        ];
+
+        // Função para gerar as listas
+        function renderList(items, listId, categoryPrefix) {
+            const listElement = document.getElementById(listId);
+            listElement.innerHTML = ""; // Limpar lista antes de renderizar
+            
+            items.forEach((item, index) => {
+                const uniqueId = `${categoryPrefix}-${index}`;
+                const isChecked = localStorage.getItem(uniqueId) === 'true';
+                
+                const li = document.createElement('li');
+                li.className = `task-item p-4 flex items-center justify-between cursor-pointer hover:bg-gray-50 ${isChecked ? 'checked-item' : ''}`;
+                li.setAttribute('onclick', `toggleTask('${uniqueId}')`);
+                li.id = `li-${uniqueId}`;
+
+                const youtubeQuery = encodeURIComponent(`aula ${item} concurso saude`);
+                const youtubeLink = `https://www.youtube.com/results?search_query=${youtubeQuery}`;
+
+                li.innerHTML = `
+                    <div class="flex items-center flex-1">
+                        <div class="mr-4 text-gray-400 check-circle">
+                            <i class="fas ${isChecked ? 'fa-check-circle checked-icon' : 'fa-circle'}"></i>
+                        </div>
+                        <span class="font-medium text-sm md:text-base">${item}</span>
+                    </div>
+                    <a href="${youtubeLink}" target="_blank" onclick="event.stopPropagation()" class="ml-4 text-red-600 hover:text-red-700 bg-red-100 hover:bg-red-200 py-1 px-3 rounded text-xs font-bold transition">
+                        <i class="fab fa-youtube mr-1"></i> Aula
+                    </a>
+                `;
+                listElement.appendChild(li);
+            });
+        }
+
+        // Função de Toggle (Riscar/Salvar)
+        function toggleTask(id) {
+            const element = document.getElementById(`li-${id}`);
+            const icon = element.querySelector('.check-circle i');
+            const isCurrentlyChecked = element.classList.contains('checked-item');
+
+            if (isCurrentlyChecked) {
+                element.classList.remove('checked-item');
+                icon.classList.remove('fa-check-circle', 'checked-icon');
+                icon.classList.add('fa-circle');
+                localStorage.setItem(id, 'false');
+            } else {
+                element.classList.add('checked-item');
+                icon.classList.remove('fa-circle');
+                icon.classList.add('fa-check-circle', 'checked-icon');
+                localStorage.setItem(id, 'true');
+            }
+        }
+
+        // Função para trocar Abas
+        function switchTab(tabName) {
+            // Esconder todos
+            document.getElementById('content-comum').classList.add('hidden');
+            document.getElementById('content-ace').classList.add('hidden');
+            document.getElementById('content-acs').classList.add('hidden');
+            
+            // Remover classe active dos botões
+            document.getElementById('tab-comum').classList.remove('active');
+            document.getElementById('tab-ace').classList.remove('active');
+            document.getElementById('tab-acs').classList.remove('active');
+
+            // Mostrar o selecionado
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderList(syllabusPortugues, 'list-portugues', 'port');
+            renderList(syllabusSUS, 'list-sus', 'sus');
+            renderList(syllabusACE, 'list-ace', 'ace');
+            renderList(syllabusACS, 'list-acs', 'acs');
+        });
+    </script>
+</body>
+</html>
